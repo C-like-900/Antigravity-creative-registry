@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- Строго симметричный вертикальный фон без прозрачных углов -->
+    <linearGradient id="peBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221414"/>
+      <stop offset="55%" stop-color="#16120e"/>
+      <stop offset="100%" stop-color="#0f0b09"/>
+    </linearGradient>
+    <radialGradient id="peFireGlow" cx="50%" cy="66%" r="54%">
+      <stop offset="0%" stop-color="#fa8616" stop-opacity="0.42"/>
+      <stop offset="52%" stop-color="#f83601" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#16120e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="peOverheatGlow" cx="50%" cy="14%" r="44%">
+      <stop offset="0%" stop-color="#b83db4" stop-opacity="0.26"/>
+      <stop offset="60%" stop-color="#722192" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#16120e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="128" height="128" fill="url(#peBg)"/>
+  <rect width="128" height="128" fill="url(#peFireGlow)"/>
+  <rect width="128" height="128" fill="url(#peOverheatGlow)"/>
+
+  <!-- Симметричная пиксельная решётка бокового огня в нижних углах -->
+  <g shape-rendering="crispEdges" opacity="0.55">
+    <rect x="0" y="104" width="8" height="8" fill="#5c160a"/>
+    <rect x="120" y="104" width="8" height="8" fill="#5c160a"/>
+
+    <rect x="0" y="112" width="8" height="8" fill="#961d07"/>
+    <rect x="8" y="112" width="8" height="8" fill="#36140d"/>
+    <rect x="112" y="112" width="8" height="8" fill="#36140d"/>
+    <rect x="120" y="112" width="8" height="8" fill="#961d07"/>
+
+    <rect x="0" y="120" width="8" height="8" fill="#b82205"/>
+    <rect x="8" y="120" width="8" height="8" fill="#5c160a"/>
+    <rect x="16" y="120" width="8" height="8" fill="#36140d"/>
+    <rect x="104" y="120" width="8" height="8" fill="#36140d"/>
+    <rect x="112" y="120" width="8" height="8" fill="#5c160a"/>
+    <rect x="120" y="120" width="8" height="8" fill="#b82205"/>
+  </g>
+
+  <!-- Зеркально симметричное пиксельное пламя Pixel Ember на сетке 16x16 (ось x=64, отступ 16 px со всех сторон) -->
+  <g shape-rendering="crispEdges">
+    <!-- Ряд 2: вершина центрального языка пламени -->
+    <rect x="56" y="16" width="8" height="8" fill="#e02e03"/>
+    <rect x="64" y="16" width="8" height="8" fill="#e02e03"/>
+
+    <!-- Ряд 3: верхняя шейка + парные искры перегрева Extra High -->
+    <rect x="32" y="24" width="8" height="8" fill="#c444b8"/>
+    <rect x="48" y="24" width="8" height="8" fill="#e02e03"/>
+    <rect x="56" y="24" width="8" height="8" fill="#f95408"/>
+    <rect x="64" y="24" width="8" height="8" fill="#f95408"/>
+    <rect x="72" y="24" width="8" height="8" fill="#e02e03"/>
+    <rect x="88" y="24" width="8" height="8" fill="#c444b8"/>
+
+    <!-- Ряд 4: центральный столб пламени -->
+    <rect x="48" y="32" width="8" height="8" fill="#f95408"/>
+    <rect x="56" y="32" width="8" height="8" fill="#fa8616"/>
+    <rect x="64" y="32" width="8" height="8" fill="#fa8616"/>
+    <rect x="72" y="32" width="8" height="8" fill="#f95408"/>
+
+    <!-- Ряд 5: расширение пламени + парные золотые искры -->
+    <rect x="16" y="40" width="8" height="8" fill="#fbb41d"/>
+    <rect x="40" y="40" width="8" height="8" fill="#e02e03"/>
+    <rect x="48" y="40" width="8" height="8" fill="#f95408"/>
+    <rect x="56" y="40" width="8" height="8" fill="#fa8616"/>
+    <rect x="64" y="40" width="8" height="8" fill="#fa8616"/>
+    <rect x="72" y="40" width="8" height="8" fill="#f95408"/>
+    <rect x="80" y="40" width="8" height="8" fill="#e02e03"/>
+    <rect x="104" y="40" width="8" height="8" fill="#fbb41d"/>
+
+    <!-- Ряд 6: парные боковые язычки пламени -->
+    <rect x="24" y="48" width="8" height="8" fill="#e02e03"/>
+    <rect x="40" y="48" width="8" height="8" fill="#f95408"/>
+    <rect x="48" y="48" width="8" height="8" fill="#fa8616"/>
+    <rect x="56" y="48" width="8" height="8" fill="#fbb41d"/>
+    <rect x="64" y="48" width="8" height="8" fill="#fbb41d"/>
+    <rect x="72" y="48" width="8" height="8" fill="#fa8616"/>
+    <rect x="80" y="48" width="8" height="8" fill="#f95408"/>
+    <rect x="96" y="48" width="8" height="8" fill="#e02e03"/>
+
+    <!-- Ряд 7: слияние боковых языков с центром -->
+    <rect x="24" y="56" width="8" height="8" fill="#f95408"/>
+    <rect x="32" y="56" width="8" height="8" fill="#e02e03"/>
+    <rect x="40" y="56" width="8" height="8" fill="#fa8616"/>
+    <rect x="48" y="56" width="8" height="8" fill="#fbb41d"/>
+    <rect x="56" y="56" width="8" height="8" fill="#f9cc22"/>
+    <rect x="64" y="56" width="8" height="8" fill="#f9cc22"/>
+    <rect x="72" y="56" width="8" height="8" fill="#fbb41d"/>
+    <rect x="80" y="56" width="8" height="8" fill="#fa8616"/>
+    <rect x="88" y="56" width="8" height="8" fill="#e02e03"/>
+    <rect x="96" y="56" width="8" height="8" fill="#f95408"/>
+
+    <!-- Ряд 8: широкое тело пламени -->
+    <rect x="16" y="64" width="8" height="8" fill="#b82205"/>
+    <rect x="24" y="64" width="8" height="8" fill="#f95408"/>
+    <rect x="32" y="64" width="8" height="8" fill="#fa8616"/>
+    <rect x="40" y="64" width="8" height="8" fill="#fbb41d"/>
+    <rect x="48" y="64" width="8" height="8" fill="#f9cc22"/>
+    <rect x="56" y="64" width="8" height="8" fill="#f9cc22"/>
+    <rect x="64" y="64" width="8" height="8" fill="#f9cc22"/>
+    <rect x="72" y="64" width="8" height="8" fill="#f9cc22"/>
+    <rect x="80" y="64" width="8" height="8" fill="#fbb41d"/>
+    <rect x="88" y="64" width="8" height="8" fill="#fa8616"/>
+    <rect x="96" y="64" width="8" height="8" fill="#f95408"/>
+    <rect x="104" y="64" width="8" height="8" fill="#b82205"/>
+
+    <!-- Ряд 9: верхняя часть раскалённого ядра -->
+    <rect x="16" y="72" width="8" height="8" fill="#b82205"/>
+    <rect x="24" y="72" width="8" height="8" fill="#f95408"/>
+    <rect x="32" y="72" width="8" height="8" fill="#fa8616"/>
+    <rect x="40" y="72" width="8" height="8" fill="#fbb41d"/>
+    <rect x="48" y="72" width="8" height="8" fill="#f9cc22"/>
+    <rect x="56" y="72" width="8" height="8" fill="#fff3b0"/>
+    <rect x="64" y="72" width="8" height="8" fill="#fff3b0"/>
+    <rect x="72" y="72" width="8" height="8" fill="#f9cc22"/>
+    <rect x="80" y="72" width="8" height="8" fill="#fbb41d"/>
+    <rect x="88" y="72" width="8" height="8" fill="#fa8616"/>
+    <rect x="96" y="72" width="8" height="8" fill="#f95408"/>
+    <rect x="104" y="72" width="8" height="8" fill="#b82205"/>
+
+    <!-- Ряд 10: центр раскалённого ядра -->
+    <rect x="16" y="80" width="8" height="8" fill="#b82205"/>
+    <rect x="24" y="80" width="8" height="8" fill="#f95408"/>
+    <rect x="32" y="80" width="8" height="8" fill="#fa8616"/>
+    <rect x="40" y="80" width="8" height="8" fill="#fbb41d"/>
+    <rect x="48" y="80" width="8" height="8" fill="#f9cc22"/>
+    <rect x="56" y="80" width="8" height="8" fill="#fff3b0"/>
+    <rect x="64" y="80" width="8" height="8" fill="#fff3b0"/>
+    <rect x="72" y="80" width="8" height="8" fill="#f9cc22"/>
+    <rect x="80" y="80" width="8" height="8" fill="#fbb41d"/>
+    <rect x="88" y="80" width="8" height="8" fill="#fa8616"/>
+    <rect x="96" y="80" width="8" height="8" fill="#f95408"/>
+    <rect x="104" y="80" width="8" height="8" fill="#b82205"/>
+
+    <!-- Ряд 11: нижняя часть тела -->
+    <rect x="16" y="88" width="8" height="8" fill="#b82205"/>
+    <rect x="24" y="88" width="8" height="8" fill="#e02e03"/>
+    <rect x="32" y="88" width="8" height="8" fill="#f95408"/>
+    <rect x="40" y="88" width="8" height="8" fill="#fa8616"/>
+    <rect x="48" y="88" width="8" height="8" fill="#fbb41d"/>
+    <rect x="56" y="88" width="8" height="8" fill="#f9cc22"/>
+    <rect x="64" y="88" width="8" height="8" fill="#f9cc22"/>
+    <rect x="72" y="88" width="8" height="8" fill="#fbb41d"/>
+    <rect x="80" y="88" width="8" height="8" fill="#fa8616"/>
+    <rect x="88" y="88" width="8" height="8" fill="#f95408"/>
+    <rect x="96" y="88" width="8" height="8" fill="#e02e03"/>
+    <rect x="104" y="88" width="8" height="8" fill="#b82205"/>
+
+    <!-- Ряд 12: скругление основания -->
+    <rect x="24" y="96" width="8" height="8" fill="#b82205"/>
+    <rect x="32" y="96" width="8" height="8" fill="#e02e03"/>
+    <rect x="40" y="96" width="8" height="8" fill="#f95408"/>
+    <rect x="48" y="96" width="8" height="8" fill="#fa8616"/>
+    <rect x="56" y="96" width="8" height="8" fill="#fbb41d"/>
+    <rect x="64" y="96" width="8" height="8" fill="#fbb41d"/>
+    <rect x="72" y="96" width="8" height="8" fill="#fa8616"/>
+    <rect x="80" y="96" width="8" height="8" fill="#f95408"/>
+    <rect x="88" y="96" width="8" height="8" fill="#e02e03"/>
+    <rect x="96" y="96" width="8" height="8" fill="#b82205"/>
+
+    <!-- Ряд 13: донышко пламени -->
+    <rect x="32" y="104" width="8" height="8" fill="#b82205"/>
+    <rect x="40" y="104" width="8" height="8" fill="#e02e03"/>
+    <rect x="48" y="104" width="8" height="8" fill="#f95408"/>
+    <rect x="56" y="104" width="8" height="8" fill="#fa8616"/>
+    <rect x="64" y="104" width="8" height="8" fill="#fa8616"/>
+    <rect x="72" y="104" width="8" height="8" fill="#f95408"/>
+    <rect x="80" y="104" width="8" height="8" fill="#e02e03"/>
+    <rect x="88" y="104" width="8" height="8" fill="#b82205"/>
+  </g>
+</svg>

@@ -1,6 +1,29 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T17:15:00.060Z",
-  "mods": [],
+  "generatedAt": "2026-12-29T17:22:17.320Z",
+  "mods": [
+    {
+      "id": "pixel-ember",
+      "name": "Pixel Ember",
+      "version": "2.0.0",
+      "description": "Живая пиксельная тема с физикой огня, искрами, умным сплит-режимом и горящими/перегорающими/тлеющими чатами в сайдбаре.",
+      "author": "Antigravity Creative",
+      "owner": "C-like-900",
+      "repo": "C-like-900/Antigravity-creative-mods",
+      "repoUrl": "https://github.com/C-like-900/Antigravity-creative-mods",
+      "path": "mods/pixel-ember",
+      "releaseTag": "pixel-ember-v2.0.0",
+      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/pixel-ember-v2.0.0",
+      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/commits/pixel-ember-v2.0.0",
+      "publishedAt": "2026-12-29T17:21:26Z",
+      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/pixel-ember-v2.0.0/pixel-ember-2.0.0.zip",
+      "sha256": "d766ce04178c26fa16bb0c39022f8372501435d26354863161a325a97e7f971d",
+      "iconUrl": "icons/pixel-ember.svg",
+      "iconDataUrl": "",
+      "iconFit": "cover",
+      "hasBackend": false,
+      "relations": []
+    }
+  ],
   "revokedMods": []
 }
