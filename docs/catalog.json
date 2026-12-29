@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T17:35:54.759Z",
+  "generatedAt": "2026-12-29T18:27:43.874Z",
   "mods": [
     {
       "id": "accounts",
@@ -27,30 +27,24 @@
     {
       "id": "emoji-chat",
       "name": "Emoji Chat",
-      "version": "1.1.0",
-      "description": "Автоматически подбирает подходящий эмодзи по контексту чата и показывает его через аккуратный разделитель перед названием в сайдбаре и шапке. Мгновенно переосмысляет эмодзи при переименовании чата — без ручной настройки эмодзи и без изменения базы чатов.",
+      "version": "1.2.0",
+      "description": "Автоматически подбирает подходящий эмодзи по контексту чата и показывает его через аккуратный разделитель перед названием в сайдбаре и шапке. Мгновенно переосмысляет эмодзи при переименовании или по кнопке «Change Emoji» в меню чата.",
       "author": "Antigravity Creative",
       "owner": "C-like-900",
       "repo": "C-like-900/Antigravity-creative-mods",
       "repoUrl": "https://github.com/C-like-900/Antigravity-creative-mods",
       "path": "mods/emoji-chat",
-      "releaseTag": "emoji-chat-v1.1.0",
-      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/emoji-chat-v1.1.0",
-      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/compare/extra-send-v1.2.0...emoji-chat-v1.1.0",
-      "publishedAt": "2026-12-29T17:34:48Z",
-      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/emoji-chat-v1.1.0/emoji-chat-1.1.0.zip",
-      "sha256": "d384aced7fa4a714f64e15e75e03cce1606d06c8cc3fff67deb83b7bf6e5656c",
+      "releaseTag": "emoji-chat-v1.2.0",
+      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/emoji-chat-v1.2.0",
+      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/compare/accounts-v2.1.0...emoji-chat-v1.2.0",
+      "publishedAt": "2026-12-29T18:27:02Z",
+      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/emoji-chat-v1.2.0/emoji-chat-1.2.0.zip",
+      "sha256": "f94a07d755544dfc1f86332171465bbcb37494a84d44ab4b82846249787a871e",
       "iconUrl": "icons/emoji-chat.svg",
       "iconDataUrl": "",
       "iconFit": "cover",
       "hasBackend": true,
-      "relations": [
-        {
-          "mod": "accounts",
-          "type": "integrates",
-          "reason": "Переиспользует свежий OAuth access_token активного аккаунта для AI-подбора эмодзи без дублирования OAuth-настроек."
-        }
-      ]
+      "relations": []
     },
     {
       "id": "extra-send",
