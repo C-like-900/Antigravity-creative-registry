@@ -2,21 +2,21 @@
 
 Бесплатный, полностью автоматический реестр модов для **Antigravity Creative**, работающий на **GitHub Pages + GitHub Actions** без отдельного сервера.
 
-- **Каталог для клиента:** `https://c-like-900.github.io/antigravity-creative-registry/catalog.json`
-- **Форма публикации мода:** `https://github.com/C-like-900/antigravity-creative-registry/issues/new?template=submit-mod.yml`
+- **Каталог для клиента:** `https://c-like-900.github.io/Antigravity-creative-registry/catalog.json`
+- **Форма публикации мода:** `https://github.com/C-like-900/Antigravity-creative-registry/issues/new?template=submit-mod.yml`
 
 ---
 
 ## Первичная настройка за 3 шага
 
-1. Создайте публичный репозиторий `C-like-900/antigravity-creative-registry` и запушьте в ветку `main` содержимое этой папки (`registry-template/`).
+1. Создайте публичный репозиторий `C-like-900/Antigravity-creative-registry` и запушьте в ветку `main` содержимое этой папки (`registry-template/`).
 2. Откройте **Settings → Pages** в репозитории:
    - **Source:** `Deploy from a branch`
    - **Branch:** `main`, папка **`/docs`** → нажмите **Save**.
 3. Откройте **Settings → Actions → General → Workflow permissions**:
    - Выберите **Read and write permissions** → нажмите **Save**.
 
-Готово! Через ~1 минуту откроется `https://c-like-900.github.io/antigravity-creative-registry/catalog.json`, и кнопка **«+ Добавить мод»** внутри Antigravity Creative начнёт показывать все опубликованные моды.
+Готово! Через ~1 минуту откроется `https://c-like-900.github.io/Antigravity-creative-registry/catalog.json`, и кнопка **«+ Добавить мод»** внутри Antigravity Creative начнёт показывать все опубликованные моды.
 
 ---
 
