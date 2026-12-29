@@ -42,6 +42,13 @@
       "owner": "C-like-900",
       "path": "mods/accounts",
       "addedAt": "2026-12-29T17:35:28.353Z"
+    },
+    {
+      "id": "emoji-chat",
+      "repo": "C-like-900/Antigravity-creative-mods",
+      "owner": "C-like-900",
+      "path": "mods/emoji-chat",
+      "addedAt": "2026-12-29T17:35:52.435Z"
     }
   ]
 }

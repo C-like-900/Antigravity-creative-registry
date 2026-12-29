@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="128" height="128" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="ecBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#221723"/>
+      <stop offset="55%" stop-color="#15111b"/>
+      <stop offset="100%" stop-color="#0e0b12"/>
+    </linearGradient>
+    <radialGradient id="ecGlow" cx="50%" cy="54%" r="52%">
+      <stop offset="0%" stop-color="#fa8616" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#fa8616" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#15111b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ecSparkGlow" cx="84%" cy="16%" r="32%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#15111b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Полноразмерный фон карточки (скругление задаёт контейнер Creative Mods) -->
+  <rect x="0" y="0" width="16" height="16" fill="url(#ecBg)"/>
+  <rect x="0" y="0" width="16" height="16" fill="url(#ecGlow)"/>
+  <rect x="0" y="0" width="16" height="16" fill="url(#ecSparkGlow)"/>
+
+  <!-- Строгий пиксель-арт 16x16 (1 единица = 1 пиксель сетки) -->
+  <g shape-rendering="crispEdges">
+    <!-- y=3: верхняя скруглённая грань облачка чата -->
+    <rect x="4" y="3" width="8" height="1" fill="#ffd23f"/>
+    <rect x="4" y="3" width="3" height="1" fill="#ffe875"/>
+    <rect x="10" y="3" width="2" height="1" fill="#f7a81b"/>
+
+    <!-- y=4: верхнее расширение + яркий пиксельный блик -->
+    <rect x="3" y="4" width="10" height="1" fill="#ffc926"/>
+    <rect x="3" y="4" width="1" height="1" fill="#ffe875"/>
+    <rect x="4" y="4" width="2" height="1" fill="#fff6bd"/>
+    <rect x="11" y="4" width="1" height="1" fill="#f7a81b"/>
+    <rect x="12" y="4" width="1" height="1" fill="#e87e12"/>
+
+    <!-- y=5..10: основное тело облачка-эмодзи (ширина 12px: x=2..13) -->
+    <rect x="2" y="5" width="12" height="6" fill="#ffc926"/>
+    <rect x="2" y="5" width="1" height="2" fill="#ffe875"/>
+    <rect x="3" y="5" width="1" height="1" fill="#fff6bd"/>
+    <rect x="12" y="5" width="1" height="5" fill="#f7a81b"/>
+    <rect x="13" y="5" width="1" height="6" fill="#e06f0c"/>
+    <rect x="2" y="9" width="1" height="2" fill="#f7a81b"/>
+    <rect x="3" y="10" width="1" height="1" fill="#f7a81b"/>
+    <rect x="11" y="10" width="1" height="1" fill="#f7a81b"/>
+    <rect x="12" y="10" width="1" height="1" fill="#e06f0c"/>
+
+    <!-- y=11: нижнее скругление тела -->
+    <rect x="3" y="11" width="10" height="1" fill="#f59e16"/>
+    <rect x="3" y="11" width="1" height="1" fill="#e06f0c"/>
+    <rect x="11" y="11" width="2" height="1" fill="#d9630a"/>
+
+    <!-- y=12: нижняя тень + основание хвостика -->
+    <rect x="4" y="12" width="8" height="1" fill="#d9630a"/>
+    <rect x="6" y="12" width="4" height="1" fill="#e67910"/>
+    <rect x="3" y="12" width="2" height="1" fill="#e67910"/>
+
+    <!-- y=13..14: чёткий пиксельный хвостик облачка диалога -->
+    <rect x="3" y="13" width="2" height="1" fill="#d9630a"/>
+    <rect x="2" y="13" width="1" height="1" fill="#e67910"/>
+    <rect x="2" y="14" width="1" height="1" fill="#b84a07"/>
+
+    <!-- Симметричные глаза (x=5 и x=10) -->
+    <rect x="5" y="6" width="1" height="2" fill="#261108"/>
+    <rect x="10" y="6" width="1" height="2" fill="#261108"/>
+
+    <!-- Тёплый пиксельный румянец -->
+    <rect x="4" y="8" width="1" height="1" fill="#ff6b4a"/>
+    <rect x="11" y="8" width="1" height="1" fill="#ff6b4a"/>
+
+    <!-- Широкая улыбка дугой -->
+    <rect x="5" y="9" width="1" height="1" fill="#361608"/>
+    <rect x="10" y="9" width="1" height="1" fill="#361608"/>
+    <rect x="6" y="10" width="4" height="1" fill="#361608"/>
+
+    <!-- Пиксельная AI-искра автоподбора справа сверху -->
+    <rect x="13" y="1" width="1" height="1" fill="#7dd3fc"/>
+    <rect x="12" y="2" width="1" height="1" fill="#7dd3fc"/>
+    <rect x="14" y="2" width="1" height="1" fill="#7dd3fc"/>
+    <rect x="13" y="3" width="1" height="1" fill="#7dd3fc"/>
+    <rect x="13" y="2" width="1" height="1" fill="#ffffff"/>
+
+    <!-- Декоративные пиксельные искорки по углам -->
+    <rect x="1" y="2" width="1" height="1" fill="#c084fc"/>
+    <rect x="13" y="13" width="1" height="1" fill="#fa8616"/>
+  </g>
+</svg>
