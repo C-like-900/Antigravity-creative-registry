@@ -1,7 +1,29 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T17:23:03.984Z",
+  "generatedAt": "2026-12-29T17:23:31.093Z",
   "mods": [
+    {
+      "id": "extra-send",
+      "name": "Extra Send",
+      "version": "1.2.0",
+      "description": "Круговое меню по удержанию кнопки отправки с двумя узлами: отложенная отправка через время (вверх-влево) и умная отправка при лимитах с настраиваемым порогом (вверх-вправо).",
+      "author": "Antigravity Creative",
+      "owner": "C-like-900",
+      "repo": "C-like-900/Antigravity-creative-mods",
+      "repoUrl": "https://github.com/C-like-900/Antigravity-creative-mods",
+      "path": "mods/extra-send",
+      "releaseTag": "extra-send-v1.2.0",
+      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/extra-send-v1.2.0",
+      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/commits/extra-send-v1.2.0",
+      "publishedAt": "2026-12-29T17:21:22Z",
+      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/extra-send-v1.2.0/extra-send-1.2.0.zip",
+      "sha256": "073f230bd6a947479f7da37826109ddb6ea70488a61bce797b4db1a42d0fc731",
+      "iconUrl": "icons/extra-send.svg",
+      "iconDataUrl": "",
+      "iconFit": "cover",
+      "hasBackend": false,
+      "relations": []
+    },
     {
       "id": "pixel-ember",
       "name": "Pixel Ember",
