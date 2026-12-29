@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T17:22:38.742Z",
+  "generatedAt": "2026-12-29T17:23:03.984Z",
   "mods": [
     {
       "id": "pixel-ember",
@@ -45,6 +45,39 @@
       "iconFit": "cover",
       "hasBackend": false,
       "relations": []
+    },
+    {
+      "id": "tokens",
+      "name": "Token Usage",
+      "version": "2.1.0",
+      "description": "Интерактивная аналитика расхода токенов по часам, дням, неделям и месяцам: Input / Cache / Output, фильтры по моделям, проектам и аккаунтам, тепловая карта активности и экспорт отчётов (0 токенов контекста).",
+      "author": "Antigravity Creative",
+      "owner": "C-like-900",
+      "repo": "C-like-900/Antigravity-creative-mods",
+      "repoUrl": "https://github.com/C-like-900/Antigravity-creative-mods",
+      "path": "mods/tokens",
+      "releaseTag": "tokens-v2.1.0",
+      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/tokens-v2.1.0",
+      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/commits/tokens-v2.1.0",
+      "publishedAt": "2026-12-29T17:21:36Z",
+      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/tokens-v2.1.0/tokens-2.1.0.zip",
+      "sha256": "f55fd1f4595ed6054aaa3047f8859c6a61e113b204b9b41aaf7407a6aa93e0b8",
+      "iconUrl": "icons/tokens.svg",
+      "iconDataUrl": "",
+      "iconFit": "cover",
+      "hasBackend": true,
+      "relations": [
+        {
+          "mod": "accounts",
+          "type": "integrates",
+          "reason": "Использует список профилей, тарифы и активный аккаунт из Accounts для раздельной и общей статистики расхода токенов."
+        },
+        {
+          "mod": "pixel-ember",
+          "type": "integrates",
+          "reason": "Автоматически подстраивает тепловую карту активности под фирменную огненную палитру Pixel Ember."
+        }
+      ]
     }
   ],
   "revokedMods": []
