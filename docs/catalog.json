@@ -1,7 +1,29 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T17:23:53.291Z",
+  "generatedAt": "2026-12-29T17:35:29.742Z",
   "mods": [
+    {
+      "id": "accounts",
+      "name": "Accounts",
+      "version": "2.1.0",
+      "description": "Автономный менеджер аккаунтов Antigravity: просмотр 5h и недельных квот Gemini/Claude, Google OAuth, переключение аккаунтов и подробные квоты по моделям (0 токенов контекста).",
+      "author": "Antigravity Creative",
+      "owner": "C-like-900",
+      "repo": "C-like-900/Antigravity-creative-mods",
+      "repoUrl": "https://github.com/C-like-900/Antigravity-creative-mods",
+      "path": "mods/accounts",
+      "releaseTag": "accounts-v2.1.0",
+      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/accounts-v2.1.0",
+      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/compare/extra-send-v1.2.0...accounts-v2.1.0",
+      "publishedAt": "2026-12-29T17:34:44Z",
+      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/accounts-v2.1.0/accounts-2.1.0.zip",
+      "sha256": "c9cf8b66bb38ca3e42072371bfecc9e23e666e85afed41087c8a3651f316b8be",
+      "iconUrl": "icons/accounts.svg",
+      "iconDataUrl": "",
+      "iconFit": "cover",
+      "hasBackend": true,
+      "relations": []
+    },
     {
       "id": "extra-send",
       "name": "Extra Send",
