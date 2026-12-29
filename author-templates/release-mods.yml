@@ -4,7 +4,8 @@
 # Как работает:
 # - Если в корне лежит `manifest.json` (один мод в репозитории) — создаёт релиз с тегом `v<version>`.
 # - Если моды лежат в `mods/<mod-id>/manifest.json` (монорепозиторий) — для каждого мода с новой версией
-#   создаёт отдельный релиз с тегом `<mod-id>-v<version>` и прикрепляет готовый `<mod-id>-<version>.zip`.
+#   проверяет синтаксис всех `.js`/`.mjs`, создаёт отдельный релиз с тегом `<mod-id>-v<version>`
+#   и прикрепляет готовый `<mod-id>-<version>.zip`.
 # - Повысили `"version"` в `manifest.json` -> сделали `git push` -> релиз и `.zip` собираются сами!
 
 name: Release Antigravity Creative Mods
@@ -26,6 +27,11 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Package & publish new mod releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -42,9 +48,9 @@ jobs:
             fi
 
             local mod_id mod_name mod_version
-            mod_id="$(node -e "const m = JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log((m.id||'').trim().toLowerCase());" "$manifest_path")"
-            mod_name="$(node -e "const m = JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log((m.name||m.id||'').trim());" "$manifest_path")"
-            mod_version="$(node -e "const m = JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log((m.version||'').trim());" "$manifest_path")"
+            mod_id="$(node -e "const manifest = JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log((manifest.id||'').trim().toLowerCase());" "$manifest_path")"
+            mod_name="$(node -e "const manifest = JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log((manifest.name||manifest.id||'').trim());" "$manifest_path")"
+            mod_version="$(node -e "const manifest = JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log((manifest.version||'').trim());" "$manifest_path")"
 
             if [ -z "$mod_id" ] || [ -z "$mod_version" ]; then
               echo "Skipping ${mod_dir}: missing id or version in manifest.json"
@@ -58,10 +64,15 @@ jobs:
               tag_name="v${mod_version}"
             fi
 
-            if git rev-parse -q --verify "refs/tags/${tag_name}" >/dev/null; then
-              echo "Tag ${tag_name} already exists — skipping ${mod_id}."
+            if git rev-parse -q --verify "refs/tags/${tag_name}" >/dev/null || gh release view "$tag_name" >/dev/null 2>&1; then
+              echo "Release/tag ${tag_name} already exists — skipping ${mod_id}."
               return 0
             fi
+
+            # Проверяем синтаксис всех JS/MJS файлов мода до публикации релиза
+            while IFS= read -r -d '' script_file; do
+              node --check "$script_file"
+            done < <(find "$mod_dir" -maxdepth 4 -type f \( -name '*.js' -o -name '*.mjs' \) -not -path '*/node_modules/*' -not -path '*/.git/*' -print0)
 
             local zip_name="${mod_id}-${mod_version}.zip"
             local zip_out="/tmp/${zip_name}"

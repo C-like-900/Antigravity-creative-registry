@@ -12,8 +12,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   extractModFromZip,
+  fetchAllReleases,
   normalizeSubpath,
-  resolveReleaseZipUrl,
+  resolveReleaseZipInfo,
   selectMatchingRelease,
 } from './build-catalog.mjs';
 
@@ -22,8 +23,8 @@ const ROOT_DIR = path.resolve(SCRIPT_DIR, '..');
 const REGISTRY_FILE = path.join(ROOT_DIR, 'registry.json');
 const BANNED_FILE = path.join(ROOT_DIR, 'banned.json');
 
-const MOD_ID_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
-const GITHUB_URL_RE = /https?:\/\/(?:www\.)?github\.com\/([a-z0-9_.-]+)\/([a-z0-9_.-]+)/i;
+const MOD_ID_PATTERN = /^[a-z0-9][a-z0-9._-]{0,63}$/;
+const GITHUB_URL_PATTERN = /https?:\/\/(?:www\.)?github\.com\/([a-z0-9_.-]+)\/([a-z0-9_.-]+)/i;
 
 function writeGithubOutput(key, value) {
   const outputPath = process.env.GITHUB_OUTPUT;
@@ -37,7 +38,7 @@ function writeGithubOutput(key, value) {
 /**
  * Извлекает значение поля из тела GitHub Issue Form (формат `### Заголовок\n\nЗначение`).
  */
-function parseIssueField(issueBody, headingKeyword) {
+export function parseIssueField(issueBody, headingKeyword) {
   const sections = String(issueBody || '').split(/^###\s+/m);
   for (const section of sections) {
     const lines = section.split(/\r?\n/);
@@ -62,21 +63,24 @@ function failSubmission(reasonMessage) {
 }
 
 function verifyJsSyntax(filesMap, modId) {
-  const jsEntries = Array.from(filesMap.entries()).filter(([relPath]) => /\.(?:mjs|js)$/i.test(relPath));
+  const jsEntries = Array.from(filesMap.entries()).filter(([relativePath]) => /\.(?:mjs|js)$/i.test(relativePath));
   if (jsEntries.length === 0) {
     return;
   }
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), `ag-reg-check-${modId}-`));
   try {
-    for (const [relPath, fileData] of filesMap.entries()) {
-      const targetPath = path.resolve(tempDir, relPath);
+    for (const [relativePath, fileData] of filesMap.entries()) {
+      const targetPath = path.resolve(tempDir, relativePath);
       fs.mkdirSync(path.dirname(targetPath), { recursive: true });
       fs.writeFileSync(targetPath, fileData);
     }
-    for (const [relPath] of jsEntries) {
-      const check = spawnSync(process.execPath, ['--check', path.resolve(tempDir, relPath)], { encoding: 'utf8' });
-      if (check.status !== 0) {
-        throw new Error(`Синтаксическая ошибка в \`${relPath}\`:\n\`\`\`\n${String(check.stderr || '').trim().slice(0, 400)}\n\`\`\``);
+    for (const [relativePath] of jsEntries) {
+      const syntaxCheck = spawnSync(process.execPath, ['--check', path.resolve(tempDir, relativePath)], {
+        encoding: 'utf8',
+      });
+      if (syntaxCheck.status !== 0) {
+        const stderrExcerpt = String(syntaxCheck.stderr || '').trim().slice(0, 400);
+        throw new Error(`Синтаксическая ошибка в \`${relativePath}\`:\n\`\`\`\n${stderrExcerpt}\n\`\`\``);
       }
     }
   } finally {
@@ -106,7 +110,7 @@ async function main() {
   }
 
   const rawRepoInput = parseIssueField(issueBody, 'репозитор') || issueBody;
-  const repoMatch = rawRepoInput.match(GITHUB_URL_RE);
+  const repoMatch = rawRepoInput.match(GITHUB_URL_PATTERN);
   if (!repoMatch) {
     failSubmission('Не найдена корректная ссылка на GitHub-репозиторий вида `https://github.com/owner/repo`.');
   }
@@ -122,35 +126,41 @@ async function main() {
 
   // Главное правило защиты чужих модов: подать репозиторий может только его владелец (или сам владелец каталога)
   const isSelfRepo = issueAuthor.toLowerCase() === targetOwner.toLowerCase();
-  const isRegistryOwner = repoOwner && issueAuthor.toLowerCase() === repoOwner.toLowerCase();
+  const isRegistryOwner = Boolean(repoOwner && issueAuthor.toLowerCase() === repoOwner.toLowerCase());
   if (!isSelfRepo && !isRegistryOwner) {
     failSubmission(
-      `Заявку на репозиторий \`${targetRepo}\` может отправить только его владелец \`@${targetOwner}\` (вы вошли как \`@${issueAuthor}\`).`
+      `Заявку на репозиторий \`${targetRepo}\` может отправить только его владелец \`@${targetOwner}\` (вы вошли как \`@${issueAuthor}\`).`,
     );
   }
 
-  const headers = {
-    Accept: 'application/vnd.github+json',
+  let releases;
+  try {
+    releases = await fetchAllReleases(targetRepo, githubToken);
+  } catch (error) {
+    failSubmission(
+      `Не удалось прочитать релизы репозитория \`${targetRepo}\` (${error?.message || error}). Проверьте, что репозиторий публичный.`,
+    );
+  }
+
+  const modHint = subpath ? path.posix.basename(subpath) : '';
+  const selectedRelease = selectMatchingRelease(releases, modHint);
+  if (!selectedRelease) {
+    const releaseHint = modHint
+      ? `для мода \`${modHint}\` (ожидается тег \`${modHint}-v<версия>\` или общий стабильный релиз)`
+      : '(вкладка **Releases → Draft a new release → Publish release**)';
+    failSubmission(
+      `В репозитории \`${targetRepo}\` не найдено подходящего опубликованного **GitHub Release** ${releaseHint}.\n\nОпубликуйте стабильный релиз и отправьте заявку снова.`,
+    );
+  }
+
+  const { downloadUrl, isAttachedAsset } = resolveReleaseZipInfo(selectedRelease, targetRepo, modHint);
+  const downloadHeaders = {
+    Accept: 'application/octet-stream',
     'User-Agent': 'Antigravity-Creative-Registry-Bot/1.0',
     ...(githubToken ? { Authorization: `Bearer ${githubToken}` } : {}),
   };
 
-  const releasesResponse = await fetch(`https://api.github.com/repos/${targetRepo}/releases?per_page=30`, { headers });
-  if (!releasesResponse.ok) {
-    failSubmission(`Не удалось прочитать релизы репозитория \`${targetRepo}\` (HTTP ${releasesResponse.status}). Проверьте, что репозиторий публичный.`);
-  }
-
-  const releases = await releasesResponse.json();
-  const modHint = subpath ? path.posix.basename(subpath) : '';
-  const selectedRelease = selectMatchingRelease(releases, modHint);
-  if (!selectedRelease) {
-    failSubmission(
-      `В репозитории \`${targetRepo}\` не найдено ни одного опубликованного **GitHub Release**.\n\nСоздайте первый Release (вкладка **Releases → Draft a new release → Publish release**) и отправьте заявку снова.`
-    );
-  }
-
-  const downloadUrl = resolveReleaseZipUrl(selectedRelease, targetRepo, modHint);
-  const zipResponse = await fetch(downloadUrl, { headers, redirect: 'follow' });
+  const zipResponse = await fetch(downloadUrl, { headers: downloadHeaders, redirect: 'follow' });
   if (!zipResponse.ok) {
     failSubmission(`Не удалось скачать .zip архив релиза \`${selectedRelease.tag_name}\` (HTTP ${zipResponse.status}).`);
   }
@@ -158,15 +168,17 @@ async function main() {
 
   let extracted;
   try {
-    extracted = extractModFromZip(zipBuffer, subpath);
-  } catch (err) {
-    failSubmission(`Не удалось распаковать мод из релиза \`${selectedRelease.tag_name}\`: ${err?.message || err}`);
+    extracted = extractModFromZip(zipBuffer, subpath, { allowRootFallback: isAttachedAsset });
+  } catch (error) {
+    failSubmission(`Не удалось распаковать мод из релиза \`${selectedRelease.tag_name}\`: ${error?.message || error}`);
   }
 
   const { manifest, files } = extracted;
   const modId = String(manifest.id || '').trim().toLowerCase();
-  if (!MOD_ID_RE.test(modId)) {
-    failSubmission(`Некорректный \`id\` в \`manifest.json\`: "${modId}". Используйте латиницу в нижнем регистре, цифры, \`-\`, \`_\`.`);
+  if (!MOD_ID_PATTERN.test(modId)) {
+    failSubmission(
+      `Некорректный \`id\` в \`manifest.json\`: "${modId}". Используйте латиницу в нижнем регистре, цифры, \`-\`, \`_\`.`,
+    );
   }
   if (revokedMods.has(modId)) {
     failSubmission(`ID мода \`${modId}\` находится в списке отозванных/заблокированных.`);
@@ -174,8 +186,8 @@ async function main() {
 
   try {
     verifyJsSyntax(files, modId);
-  } catch (err) {
-    failSubmission(err?.message || String(err));
+  } catch (error) {
+    failSubmission(error?.message || String(error));
   }
 
   const registry = JSON.parse(fs.readFileSync(REGISTRY_FILE, 'utf8'));
@@ -185,7 +197,9 @@ async function main() {
   if (existingIndex >= 0) {
     const existingOwner = String(modsList[existingIndex].owner || '').toLowerCase();
     if (existingOwner && existingOwner !== targetOwner.toLowerCase() && !isRegistryOwner) {
-      failSubmission(`Мод с ID \`${modId}\` уже зарегистрирован другим автором (\`@${existingOwner}\`). Выберите другой \`id\`.`);
+      failSubmission(
+        `Мод с ID \`${modId}\` уже зарегистрирован другим автором (\`@${existingOwner}\`). Выберите другой \`id\`.`,
+      );
     }
     modsList[existingIndex] = {
       id: modId,
@@ -211,10 +225,13 @@ async function main() {
   writeGithubOutput('mod_id', modId);
   writeGithubOutput(
     'comment',
-    `✅ Мод **${manifest.name || modId}** (\`${modId}\` v${manifest.version || '1.0.0'}, релиз \`${selectedRelease.tag_name}\`) успешно добавлен в каталог!\n\nЧерез ~1 минуту он появится в **Antigravity Creative → Добавить мод**. Дальнейшие обновления будут подтягиваться автоматически при публикации новых **GitHub Releases** в \`${targetRepo}\`.`
+    `✅ Мод **${manifest.name || modId}** (\`${modId}\` v${manifest.version || '1.0.0'}, релиз \`${selectedRelease.tag_name}\`) успешно добавлен в каталог!\n\nЧерез ~1 минуту он появится в **Antigravity Creative → Добавить мод**. Дальнейшие обновления будут подтягиваться автоматически при публикации новых **GitHub Releases** в \`${targetRepo}\`.`,
   );
 }
 
-main().catch((err) => {
-  failSubmission(`Внутренняя ошибка проверки: ${err?.message || err}`);
-});
+const isMainModule = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMainModule) {
+  main().catch((error) => {
+    failSubmission(`Внутренняя ошибка проверки: ${error?.message || error}`);
+  });
+}

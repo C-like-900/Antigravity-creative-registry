@@ -43,7 +43,7 @@
 
 ---
 
-## Авторелиз для монорепозитория модов (например `antigravity-creative-mods`)
+## Авторелиз для монорепозитория модов (например `Antigravity-creative-mods`)
 
 Скопируйте [`author-templates/release-mods.yml`](author-templates/release-mods.yml) в `.github/workflows/release-mods.yml` своего репозитория с модами:
 - каждый раз, когда вы поднимаете `"version"` в `mods/<mod-id>/manifest.json` и делаете `git push`, GitHub Actions сам упакует папку мода в `<mod-id>-<version>.zip` и опубликует GitHub Release с тегом `<mod-id>-v<version>`.
