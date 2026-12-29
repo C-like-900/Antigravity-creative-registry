@@ -1,0 +1,41 @@
+name: Опубликовать мод в каталоге
+description: Добавить свой мод (или обновление из монорепозитория) в каталог Antigravity Creative
+title: "[Mod] "
+labels: ["mod-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Перед отправкой убедитесь, что:
+        1. Репозиторий **публичный** и принадлежит вашему GitHub-аккаунту.
+        2. В репозитории уже опубликован хотя бы один **GitHub Release** (вкладка **Releases → Publish release**, не Draft и не Pre-release).
+        3. В релизе прикреплён `.zip`-архив мода (или мод лежит в корне / указанной подпапке репозитория) с валидным `manifest.json`.
+        4. Проверка и публикация происходят **автоматически** за ~30–60 секунд.
+
+  - type: input
+    id: repo
+    attributes:
+      label: Ссылка на GitHub-репозиторий
+      description: Укажите полную ссылку на ваш публичный репозиторий (например `https://github.com/username/my-creative-mod`).
+      placeholder: https://github.com/username/my-creative-mod
+    validations:
+      required: true
+
+  - type: input
+    id: subpath
+    attributes:
+      label: Папка мода внутри репозитория (опционально)
+      description: Заполняйте, только если в одном репозитории лежит несколько модов (например `mods/pixel-ember`). Для репозитория с одним модом в корне оставьте пустым.
+      placeholder: mods/my-mod
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Подтверждение
+      options:
+        - label: В репозитории опубликован стабильный GitHub Release с валидным manifest.json
+          required: true
+        - label: Я владелец этого репозитория и согласен с правилами модерации каталога
+          required: true

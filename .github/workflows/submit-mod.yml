@@ -1,0 +1,79 @@
+name: Auto-Submit Mod
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: catalog-write
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: contains(github.event.issue.labels.*.name, 'mod-submission') || startsWith(github.event.issue.title, '[Mod]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout registry
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate & register mod
+        id: submit
+        env:
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/handle-submission.mjs
+
+      - name: Rebuild catalog.json
+        if: steps.submit.outputs.ok == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build-catalog.mjs
+
+      - name: Commit & push registry updates
+        if: steps.submit.outputs.ok == 'true'
+        run: |
+          git config user.name "antigravity-creative-bot"
+          git config user.email "antigravity-creative-bot@users.noreply.github.com"
+          git add registry.json docs/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(catalog): register mod ${{ steps.submit.outputs.mod_id }}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Reply & close issue
+        if: always() && steps.submit.outputs.comment != ''
+        uses: actions/github-script@v7
+        env:
+          BOT_COMMENT: ${{ steps.submit.outputs.comment }}
+          IS_OK: ${{ steps.submit.outputs.ok }}
+        with:
+          script: |
+            const body = process.env.BOT_COMMENT || '';
+            const isOk = process.env.IS_OK === 'true';
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+              state_reason: isOk ? 'completed' : 'not_planned',
+            });

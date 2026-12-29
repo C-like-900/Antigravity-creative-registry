@@ -1,0 +1,75 @@
+name: Moderate Catalog
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: catalog-write
+  cancel-in-progress: false
+
+jobs:
+  moderate:
+    # Строгая защита: модерация выполняется ТОЛЬКО если метку поставил владелец репозитория каталога
+    if: github.actor == github.repository_owner && (github.event.label.name == 'ban' || github.event.label.name == 'remove')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout registry
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Apply ban/remove moderation
+        id: moderate
+        env:
+          LABEL_NAME: ${{ github.event.label.name }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          REPO_OWNER: ${{ github.repository_owner }}
+        run: node scripts/handle-moderation.mjs
+
+      - name: Rebuild catalog.json
+        if: steps.moderate.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build-catalog.mjs
+
+      - name: Commit & push moderation changes
+        if: steps.moderate.outputs.changed == 'true'
+        run: |
+          git config user.name "antigravity-creative-bot"
+          git config user.email "antigravity-creative-bot@users.noreply.github.com"
+          git add registry.json banned.json docs/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(moderation): apply ${{ github.event.label.name }} from issue #${{ github.event.issue.number }}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Comment & close issue
+        if: always() && steps.moderate.outputs.comment != ''
+        uses: actions/github-script@v7
+        env:
+          BOT_COMMENT: ${{ steps.moderate.outputs.comment }}
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: process.env.BOT_COMMENT,
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+              state_reason: 'not_planned',
+            });

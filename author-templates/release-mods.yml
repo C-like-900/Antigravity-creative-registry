@@ -1,0 +1,91 @@
+# Готовый GitHub Actions workflow для репозитория автора модов Antigravity Creative.
+# Скопируйте этот файл в `.github/workflows/release-mods.yml` вашего репозитория.
+#
+# Как работает:
+# - Если в корне лежит `manifest.json` (один мод в репозитории) — создаёт релиз с тегом `v<version>`.
+# - Если моды лежат в `mods/<mod-id>/manifest.json` (монорепозиторий) — для каждого мода с новой версией
+#   создаёт отдельный релиз с тегом `<mod-id>-v<version>` и прикрепляет готовый `<mod-id>-<version>.zip`.
+# - Повысили `"version"` в `manifest.json` -> сделали `git push` -> релиз и `.zip` собираются сами!
+
+name: Release Antigravity Creative Mods
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Package & publish new mod releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+
+          publish_mod_dir() {
+            local mod_dir="$1"
+            local is_mono="$2"
+            local manifest_path="${mod_dir}/manifest.json"
+            if [ ! -f "$manifest_path" ]; then
+              return 0
+            fi
+
+            local mod_id mod_name mod_version
+            mod_id="$(node -e "const m = JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log((m.id||'').trim().toLowerCase());" "$manifest_path")"
+            mod_name="$(node -e "const m = JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log((m.name||m.id||'').trim());" "$manifest_path")"
+            mod_version="$(node -e "const m = JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log((m.version||'').trim());" "$manifest_path")"
+
+            if [ -z "$mod_id" ] || [ -z "$mod_version" ]; then
+              echo "Skipping ${mod_dir}: missing id or version in manifest.json"
+              return 0
+            fi
+
+            local tag_name
+            if [ "$is_mono" = "1" ]; then
+              tag_name="${mod_id}-v${mod_version}"
+            else
+              tag_name="v${mod_version}"
+            fi
+
+            if git rev-parse -q --verify "refs/tags/${tag_name}" >/dev/null; then
+              echo "Tag ${tag_name} already exists — skipping ${mod_id}."
+              return 0
+            fi
+
+            local zip_name="${mod_id}-${mod_version}.zip"
+            local zip_out="/tmp/${zip_name}"
+            rm -f "$zip_out"
+
+            echo "Packing ${mod_dir} -> ${zip_name} (tag ${tag_name})..."
+            (
+              cd "$mod_dir"
+              zip -r "$zip_out" . -x ".git/*" ".github/*" "node_modules/*" "*.DS_Store" "*Thumbs.db"
+            )
+
+            gh release create "$tag_name" "$zip_out" \
+              --title "${mod_name} v${mod_version}" \
+              --generate-notes
+            echo "Published release ${tag_name}!"
+          }
+
+          if [ -f "manifest.json" ]; then
+            publish_mod_dir "." "0"
+          fi
+
+          if [ -d "mods" ]; then
+            for dir in mods/*/; do
+              [ -d "$dir" ] || continue
+              publish_mod_dir "${dir%/}" "1"
+            done
+          fi
