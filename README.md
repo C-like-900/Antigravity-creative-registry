@@ -2,13 +2,13 @@
 
 # Antigravity Creative — Каталог модов
 
-Официальный открытый каталог модов для **[Antigravity Creative](https://github.com/C-like-900/Antigravity-creative)**.
+Открытый каталог модов для **[Antigravity Creative](https://github.com/C-like-900/Antigravity-creative)**.
 
 Этот репозиторий автоматически собирает список доступных модов из стабильных GitHub Releases и публикует его для встроенного каталога в приложении.
 
 - **Индекс каталога (JSON):** `https://c-like-900.github.io/Antigravity-creative-registry/catalog.json`
 - **Добавить свой мод:** [Открыть форму заявки](https://github.com/C-like-900/Antigravity-creative-registry/issues/new?template=submit-mod.yml)
-- **Официальная коллекция модов (со скриншотами):** [Antigravity-creative-mods](https://github.com/C-like-900/Antigravity-creative-mods)
+- **Моды от автора (со скриншотами):** [Antigravity-creative-mods](https://github.com/C-like-900/Antigravity-creative-mods)
 
 ---
 

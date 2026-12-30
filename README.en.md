@@ -2,13 +2,13 @@
 
 # Antigravity Creative — Mod Registry
 
-Official public mod catalog for **[Antigravity Creative](https://github.com/C-like-900/Antigravity-creative)**.
+Public mod catalog for **[Antigravity Creative](https://github.com/C-like-900/Antigravity-creative)**.
 
 This repository automatically indexes published GitHub Releases and serves the live catalog consumed by the built-in Mod Catalog inside Antigravity Creative.
 
 - **Live catalog index (JSON):** `https://c-like-900.github.io/Antigravity-creative-registry/catalog.json`
 - **Submit a mod:** [Open submission form](https://github.com/C-like-900/Antigravity-creative-registry/issues/new?template=submit-mod.yml)
-- **Official mods (with screenshots):** [Antigravity-creative-mods](https://github.com/C-like-900/Antigravity-creative-mods)
+- **Mods by the author (with screenshots):** [Antigravity-creative-mods](https://github.com/C-like-900/Antigravity-creative-mods)
 
 ---
 
