@@ -1,49 +1,31 @@
-# Antigravity Creative — Registry (Каталог модов)
+**Русский** | [English](./README.en.md)
 
-Бесплатный, полностью автоматический реестр модов для **Antigravity Creative**, работающий на **GitHub Pages + GitHub Actions** без отдельного сервера.
+# Antigravity Creative — Каталог модов
 
-- **Каталог для клиента:** `https://c-like-900.github.io/Antigravity-creative-registry/catalog.json`
-- **Форма публикации мода:** `https://github.com/C-like-900/Antigravity-creative-registry/issues/new?template=submit-mod.yml`
+Официальный открытый каталог модов для **[Antigravity Creative](https://github.com/C-like-900/Antigravity-creative)**.
 
----
+Этот репозиторий автоматически собирает список доступных модов из стабильных GitHub Releases и публикует его для встроенного каталога в приложении.
 
-## Первичная настройка за 3 шага
-
-1. Создайте публичный репозиторий `C-like-900/Antigravity-creative-registry` и запушьте в ветку `main` содержимое этой папки (`registry-template/`).
-2. Откройте **Settings → Pages** в репозитории:
-   - **Source:** `Deploy from a branch`
-   - **Branch:** `main`, папка **`/docs`** → нажмите **Save**.
-3. Откройте **Settings → Actions → General → Workflow permissions**:
-   - Выберите **Read and write permissions** → нажмите **Save**.
-
-Готово! Через ~1 минуту откроется `https://c-like-900.github.io/Antigravity-creative-registry/catalog.json`, и кнопка **«+ Добавить мод»** внутри Antigravity Creative начнёт показывать все опубликованные моды.
+- **Индекс каталога (JSON):** `https://c-like-900.github.io/Antigravity-creative-registry/catalog.json`
+- **Добавить свой мод:** [Открыть форму заявки](https://github.com/C-like-900/Antigravity-creative-registry/issues/new?template=submit-mod.yml)
+- **Официальная коллекция модов (со скриншотами):** [Antigravity-creative-mods](https://github.com/C-like-900/Antigravity-creative-mods)
 
 ---
 
-## Как авторы публикуют и обновляют моды
+## Как опубликовать свой мод
 
-1. Автор создаёт публичный GitHub-репозиторий с модом (в корне `manifest.json` **или** монорепозиторий с папками `mods/<mod-id>/manifest.json`).
-2. Автор публикует стабильный **GitHub Release** (с прикреплённым `.zip` архивом мода — можно автоматизировать файлом [`author-templates/release-mods.yml`](author-templates/release-mods.yml)).
-3. Внутри Antigravity Creative автор нажимает **«Опубликовать свой мод»** (или открывает Issue по шаблону `submit-mod.yml`) и вставляет ссылку на свой репозиторий.
-4. Бот автоматически проверяет:
-   - автор не в `banned.json`;
-   - автор заявки совпадает с владельцем репозитория (чужой мод подать или перезаписать невозможно);
-   - в репозитории есть опубликованный GitHub Release;
-   - `manifest.json` валиден, `id` не занят другим автором, а все `.js`/`.mjs` файлы проходят `node --check`.
-5. Бот добавляет запись в `registry.json`, пересобирает `docs/catalog.json` и закрывает Issue со статусом.
-6. Дальнейшие обновления подтягиваются автоматически каждые 30 минут (или вручную через вкладку **Actions → Build Mod Catalog → Run workflow**), как только автор выпускает новый **GitHub Release**.
+Публикация полностью автоматическая и занимает около минуты:
 
----
+1. Выложите мод в публичный GitHub-репозиторий (один мод в корне с `manifest.json`, либо несколько модов в подпапках `mods/<mod-id>/`). Руководство по структуре мода см. в [SDK.md](https://github.com/C-like-900/Antigravity-creative/blob/main/SDK.md).
+2. Опубликуйте стабильный **GitHub Release** (не Draft и не Pre-release) с `.zip`-архивом мода.
+   - Чтобы не собирать `.zip` вручную, можно скопировать готовый workflow [`author-templates/release-mods.yml`](./author-templates/release-mods.yml) в `.github/workflows/release-mods.yml` вашего репозитория — после этого каждый push с новой версией в `manifest.json` будет сам собирать и выпускать релиз.
+3. Откройте [форму публикации](https://github.com/C-like-900/Antigravity-creative-registry/issues/new?template=submit-mod.yml) (или нажмите **«Опубликовать свой мод»** в каталоге внутри Antigravity Creative) и укажите ссылку на свой репозиторий.
+4. Автоматическая проверка убедится, что:
+   - заявку подал владелец репозитория;
+   - в репозитории есть опубликованный GitHub Release с валидным `manifest.json`;
+   - выбранный `id` мода свободен, а все JS-файлы без синтаксических ошибок.
+5. Через ~1 минуту мод появится в каталоге у всех пользователей.
 
-## Модерация (только для владельца реестра)
+## Как выходят обновления
 
-- **Удалить конкретный мод:** поставьте на его Issue метку **`remove`** (или удалите запись из `registry.json`).
-- **Забанить автора и отозвать все его моды:** поставьте на Issue метку **`ban`** (или добавьте логин в `banned.json` → `users` и ID модов в `revokedMods`).
-  - Автообновления отозванных модов сразу прекращаются, а в UI пользователей появляется предупреждение.
-
----
-
-## Авторелиз для монорепозитория модов (например `Antigravity-creative-mods`)
-
-Скопируйте [`author-templates/release-mods.yml`](author-templates/release-mods.yml) в `.github/workflows/release-mods.yml` своего репозитория с модами:
-- каждый раз, когда вы поднимаете `"version"` в `mods/<mod-id>/manifest.json` и делаете `git push`, GitHub Actions сам упакует папку мода в `<mod-id>-<version>.zip` и опубликует GitHub Release с тегом `<mod-id>-v<version>`.
+После добавления мода ничего повторно отправлять не нужно: каталог сам проверяет новые **GitHub Releases** каждые 30 минут, пересчитывает `SHA-256` и доставляет обновления пользователям с включённым автообновлением.

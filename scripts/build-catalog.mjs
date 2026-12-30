@@ -25,6 +25,7 @@ const CATALOG_FILE = path.join(DOCS_DIR, 'catalog.json');
 
 const MOD_ID_PATTERN = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 const PER_MOD_RELEASE_TAG_PATTERN = /^[a-z0-9][a-z0-9._-]*[-@/]v?\d/i;
+const LOCALE_CODE_PATTERN = /^[a-z]{2}(?:-[a-z0-9]{2,8})?$/i;
 const AUTO_ICON_FILES = ['icon.webp', 'icon.png', 'icon.jpg', 'icon.jpeg', 'icon.svg', 'icon.gif', 'icon.avif'];
 const ALLOWED_ICON_EXTENSIONS = new Set(['.webp', '.png', '.jpg', '.jpeg', '.svg', '.gif', '.avif']);
 const MAX_ICON_BYTES = 256 * 1024;
@@ -304,6 +305,45 @@ async function downloadBuffer(url) {
 // 4. Сборка docs/catalog.json из registry.json и banned.json
 // ============================================================================
 
+/**
+ * Извлекает компактный блок переводов для карточки каталога (`name`, `description`, `relations`).
+ */
+function extractCatalogI18n(rawI18n) {
+  if (!rawI18n || typeof rawI18n !== 'object' || Array.isArray(rawI18n)) {
+    return undefined;
+  }
+  const result = {};
+  for (const [rawLocale, rawEntry] of Object.entries(rawI18n)) {
+    const locale = String(rawLocale || '').trim().toLowerCase();
+    if (!LOCALE_CODE_PATTERN.test(locale) || !rawEntry || typeof rawEntry !== 'object' || Array.isArray(rawEntry)) {
+      continue;
+    }
+    const cleanEntry = {};
+    if (typeof rawEntry.name === 'string' && rawEntry.name.trim()) {
+      cleanEntry.name = rawEntry.name.trim().slice(0, 80);
+    }
+    if (typeof rawEntry.description === 'string' && rawEntry.description.trim()) {
+      cleanEntry.description = rawEntry.description.trim().slice(0, 320);
+    }
+    if (rawEntry.relations && typeof rawEntry.relations === 'object' && !Array.isArray(rawEntry.relations)) {
+      const cleanRelations = {};
+      for (const [relModId, relReason] of Object.entries(rawEntry.relations)) {
+        const cleanModId = String(relModId || '').trim().toLowerCase();
+        if (MOD_ID_PATTERN.test(cleanModId) && typeof relReason === 'string' && relReason.trim()) {
+          cleanRelations[cleanModId] = relReason.trim().slice(0, 240);
+        }
+      }
+      if (Object.keys(cleanRelations).length > 0) {
+        cleanEntry.relations = cleanRelations;
+      }
+    }
+    if (Object.keys(cleanEntry).length > 0) {
+      result[locale] = cleanEntry;
+    }
+  }
+  return Object.keys(result).length > 0 ? result : undefined;
+}
+
 export async function buildCatalog() {
   const registry = JSON.parse(fs.readFileSync(REGISTRY_FILE, 'utf8'));
   const banned = fs.existsSync(BANNED_FILE)
@@ -384,6 +424,8 @@ export async function buildCatalog() {
             }))
         : [];
 
+      const catalogI18n = extractCatalogI18n(manifest.i18n);
+
       catalogMods.push({
         id: manifestId,
         name: String(manifest.name || manifestId).trim().slice(0, 80),
@@ -405,6 +447,7 @@ export async function buildCatalog() {
         iconFit: manifest.iconFit === 'contain' ? 'contain' : 'cover',
         hasBackend,
         relations,
+        ...(catalogI18n ? { i18n: catalogI18n } : {}),
       });
 
       console.log(`[catalog] Indexed ${manifestId} v${manifest.version} (${release.tag_name}) from ${repoSlug}`);
