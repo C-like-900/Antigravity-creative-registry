@@ -1,155 +1,185 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T11:07:59.011Z",
+  "generatedAt": "2026-12-30T13:42:35.573Z",
   "mods": [
     {
       "id": "accounts",
       "name": "Accounts",
-      "version": "2.1.0",
-      "description": "Автономный менеджер аккаунтов Antigravity: просмотр 5h и недельных квот Gemini/Claude, Google OAuth, переключение аккаунтов и подробные квоты по моделям (0 токенов контекста).",
+      "version": "2.2.0",
+      "description": "Автономный менеджер аккаунтов Antigravity: просмотр 5ч и недельных квот Gemini/Claude, Google OAuth, переключение аккаунтов и подробные квоты по моделям (0 токенов контекста).",
       "author": "Antigravity Creative",
       "owner": "C-like-900",
       "repo": "C-like-900/Antigravity-creative-mods",
       "repoUrl": "https://github.com/C-like-900/Antigravity-creative-mods",
       "path": "mods/accounts",
-      "releaseTag": "accounts-v2.1.0",
-      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/accounts-v2.1.0",
-      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/compare/extra-send-v1.2.0...accounts-v2.1.0",
-      "publishedAt": "2026-12-29T17:34:44Z",
-      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/accounts-v2.1.0/accounts-2.1.0.zip",
-      "sha256": "c9cf8b66bb38ca3e42072371bfecc9e23e666e85afed41087c8a3651f316b8be",
+      "releaseTag": "accounts-v2.2.0",
+      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/accounts-v2.2.0",
+      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/compare/emoji-chat-v1.2.0...accounts-v2.2.0",
+      "publishedAt": "2026-12-30T13:41:45Z",
+      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/accounts-v2.2.0/accounts-2.2.0.zip",
+      "sha256": "bac07dfbaceb9e1c977e9251aec50457eeb071be1d34a3ab64ebc2a57560db66",
       "iconUrl": "icons/accounts.svg",
       "iconDataUrl": "",
       "iconFit": "cover",
       "hasBackend": true,
-      "relations": []
+      "relations": [],
+      "i18n": {
+        "en": {
+          "description": "Autonomous Antigravity account manager: view 5h and weekly Gemini/Claude quotas, Google OAuth sign-in, account switching, and per-model breakdowns (0 context tokens)."
+        }
+      }
     },
     {
       "id": "emoji-chat",
       "name": "Emoji Chat",
-      "version": "1.2.0",
-      "description": "Автоматически подбирает подходящий эмодзи по контексту чата и показывает его через аккуратный разделитель перед названием в сайдбаре и шапке. Мгновенно переосмысляет эмодзи при переименовании или по кнопке «Change Emoji» в меню чата.",
+      "version": "1.3.0",
+      "description": "Автоматически подбирает подходящий эмодзи по контексту чата и показывает его через аккуратный разделитель перед названием в сайдбаре и шапке. Мгновенно переосмысляет эмодзи при переименовании или по кнопке «Сменить эмодзи» в меню чата.",
       "author": "Antigravity Creative",
       "owner": "C-like-900",
       "repo": "C-like-900/Antigravity-creative-mods",
       "repoUrl": "https://github.com/C-like-900/Antigravity-creative-mods",
       "path": "mods/emoji-chat",
-      "releaseTag": "emoji-chat-v1.2.0",
-      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/emoji-chat-v1.2.0",
-      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/compare/accounts-v2.1.0...emoji-chat-v1.2.0",
-      "publishedAt": "2026-12-29T18:27:02Z",
-      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/emoji-chat-v1.2.0/emoji-chat-1.2.0.zip",
-      "sha256": "f94a07d755544dfc1f86332171465bbcb37494a84d44ab4b82846249787a871e",
+      "releaseTag": "emoji-chat-v1.3.0",
+      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/emoji-chat-v1.3.0",
+      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/compare/emoji-chat-v1.2.0...emoji-chat-v1.3.0",
+      "publishedAt": "2026-12-30T13:41:49Z",
+      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/emoji-chat-v1.3.0/emoji-chat-1.3.0.zip",
+      "sha256": "5e749e4c77119cc7da670bd90bf3a5d45655bba732594d4f3e96623f72d0877e",
       "iconUrl": "icons/emoji-chat.svg",
       "iconDataUrl": "",
       "iconFit": "cover",
       "hasBackend": true,
-      "relations": []
+      "relations": [],
+      "i18n": {
+        "en": {
+          "description": "Automatically picks a contextual emoji for each chat and displays it with a clean separator in the sidebar and header. Instantly rethinks the emoji on rename or via \"Change Emoji\" in the chat menu."
+        }
+      }
     },
     {
       "id": "extra-send",
       "name": "Extra Send",
-      "version": "1.2.0",
-      "description": "Круговое меню по удержанию кнопки отправки с двумя узлами: отложенная отправка через время (вверх-влево) и умная отправка при лимитах с настраиваемым порогом (вверх-вправо).",
+      "version": "1.2.1",
+      "description": "Круговое меню по удержанию кнопки отправки с тремя узлами: отложенная отправка через время (вверх-влево), мультирассылка в несколько чатов с единым уровнем размышления (сверху) и умная отправка при лимитах (вверх-вправо), объединённая с нативной очередью Antigravity.",
       "author": "Antigravity Creative",
       "owner": "C-like-900",
       "repo": "C-like-900/Antigravity-creative-mods",
       "repoUrl": "https://github.com/C-like-900/Antigravity-creative-mods",
       "path": "mods/extra-send",
-      "releaseTag": "extra-send-v1.2.0",
-      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/extra-send-v1.2.0",
-      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/commits/extra-send-v1.2.0",
-      "publishedAt": "2026-12-29T17:21:22Z",
-      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/extra-send-v1.2.0/extra-send-1.2.0.zip",
-      "sha256": "073f230bd6a947479f7da37826109ddb6ea70488a61bce797b4db1a42d0fc731",
+      "releaseTag": "extra-send-v1.2.1",
+      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/extra-send-v1.2.1",
+      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/compare/emoji-chat-v1.2.0...extra-send-v1.2.1",
+      "publishedAt": "2026-12-30T13:41:52Z",
+      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/extra-send-v1.2.1/extra-send-1.2.1.zip",
+      "sha256": "ee0bf11b14bbf8562a8540f09cb19ee35106aa566872ba5ae2878cf208069165",
       "iconUrl": "icons/extra-send.svg",
       "iconDataUrl": "",
       "iconFit": "cover",
       "hasBackend": false,
-      "relations": []
+      "relations": [],
+      "i18n": {
+        "en": {
+          "description": "Hold-to-open radial send menu with three actions: delayed timer send (up-left), multi-chat broadcast with uniform reasoning effort (top), and smart quota-reset send (up-right), unified with Antigravity’s native queue."
+        }
+      }
     },
     {
       "id": "pixel-ember",
       "name": "Pixel Ember",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "description": "Живая пиксельная тема с физикой огня, искрами, умным сплит-режимом и горящими/перегорающими/тлеющими чатами в сайдбаре.",
       "author": "Antigravity Creative",
       "owner": "C-like-900",
       "repo": "C-like-900/Antigravity-creative-mods",
       "repoUrl": "https://github.com/C-like-900/Antigravity-creative-mods",
       "path": "mods/pixel-ember",
-      "releaseTag": "pixel-ember-v2.0.0",
-      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/pixel-ember-v2.0.0",
-      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/commits/pixel-ember-v2.0.0",
-      "publishedAt": "2026-12-29T17:21:26Z",
-      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/pixel-ember-v2.0.0/pixel-ember-2.0.0.zip",
-      "sha256": "d766ce04178c26fa16bb0c39022f8372501435d26354863161a325a97e7f971d",
+      "releaseTag": "pixel-ember-v2.0.1",
+      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/pixel-ember-v2.0.1",
+      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/compare/emoji-chat-v1.2.0...pixel-ember-v2.0.1",
+      "publishedAt": "2026-12-30T13:41:55Z",
+      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/pixel-ember-v2.0.1/pixel-ember-2.0.1.zip",
+      "sha256": "49c86bb606b4b819092ddfd3d8a5c077b11172d237b173896e787e6bd72e0a63",
       "iconUrl": "icons/pixel-ember.svg",
       "iconDataUrl": "",
       "iconFit": "cover",
       "hasBackend": false,
-      "relations": []
+      "relations": [],
+      "i18n": {
+        "en": {
+          "description": "Live pixel fire theme with realistic flame physics, sparks, smart split-view wings, and burning/smoldering sidebar chats."
+        }
+      }
     },
     {
       "id": "quota-dock",
       "name": "Quota Dock",
-      "version": "1.0.0",
-      "description": "Лаконичный виджет остатка 5-часовых и недельных лимитов (Gemini, Claude) над кнопкой Settings с таймерами сброса и тихим автообновлением.",
+      "version": "1.0.1",
+      "description": "Лаконичный виджет остатка 5-часовых и недельных лимитов (Gemini, Claude) над кнопкой «Настройки» с таймерами сброса и тихим автообновлением.",
       "author": "Antigravity Creative",
       "owner": "C-like-900",
       "repo": "C-like-900/Antigravity-creative-mods",
       "repoUrl": "https://github.com/C-like-900/Antigravity-creative-mods",
       "path": "mods/quota-dock",
-      "releaseTag": "quota-dock-v1.0.0",
-      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/quota-dock-v1.0.0",
-      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/commits/quota-dock-v1.0.0",
-      "publishedAt": "2026-12-29T17:21:29Z",
-      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/quota-dock-v1.0.0/quota-dock-1.0.0.zip",
-      "sha256": "0facd9f5ae14cb2e7b69ce395dd488453e09a6947d6a4ebb3c7d7fd083b4b8fe",
+      "releaseTag": "quota-dock-v1.0.1",
+      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/quota-dock-v1.0.1",
+      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/compare/emoji-chat-v1.2.0...quota-dock-v1.0.1",
+      "publishedAt": "2026-12-30T13:41:59Z",
+      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/quota-dock-v1.0.1/quota-dock-1.0.1.zip",
+      "sha256": "3fa1c46ee40be07d145f1027289e5496b611de0278c3257426d8ad46605758a3",
       "iconUrl": "icons/quota-dock.svg",
       "iconDataUrl": "",
       "iconFit": "cover",
       "hasBackend": false,
-      "relations": []
+      "relations": [],
+      "i18n": {
+        "en": {
+          "description": "Minimal widget showing remaining 5-hour and weekly quota limits (Gemini, Claude) above the Settings button with reset timers and silent auto-refresh."
+        }
+      }
     },
     {
       "id": "separator",
       "name": "Separator",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Разделяет выбор модели и уровня мышления на две независимые нативные кнопки слева в панели чата: отдельное меню моделей и отдельный быстрый список доступных уровней размышления.",
       "author": "Antigravity Creative",
       "owner": "C-like-900",
       "repo": "C-like-900/Antigravity-creative-mods",
       "repoUrl": "https://github.com/C-like-900/Antigravity-creative-mods",
       "path": "mods/separator",
-      "releaseTag": "separator-v1.0.0",
-      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/separator-v1.0.0",
-      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/commits/separator-v1.0.0",
-      "publishedAt": "2026-12-29T17:21:32Z",
-      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/separator-v1.0.0/separator-1.0.0.zip",
-      "sha256": "ab48ee2063fccc3c33affd07bced820987b54f632dd32c1740b68806ea7de726",
+      "releaseTag": "separator-v1.0.1",
+      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/separator-v1.0.1",
+      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/compare/emoji-chat-v1.2.0...separator-v1.0.1",
+      "publishedAt": "2026-12-30T13:42:02Z",
+      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/separator-v1.0.1/separator-1.0.1.zip",
+      "sha256": "b6da8364a3d118de0de4e81c9bf17e3bd93a4b154010aaeca17d044b540c85fb",
       "iconUrl": "icons/separator.svg",
       "iconDataUrl": "",
       "iconFit": "cover",
       "hasBackend": false,
-      "relations": []
+      "relations": [],
+      "i18n": {
+        "en": {
+          "description": "Splits model selection and thinking effort into independent native dropdown buttons on the left side of the chat composer: a clean 1-click model picker and a dedicated thinking effort selector."
+        }
+      }
     },
     {
       "id": "tokens",
       "name": "Token Usage",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "description": "Интерактивная аналитика расхода токенов по часам, дням, неделям и месяцам: Input / Cache / Output, фильтры по моделям, проектам и аккаунтам, тепловая карта активности и экспорт отчётов (0 токенов контекста).",
       "author": "Antigravity Creative",
       "owner": "C-like-900",
       "repo": "C-like-900/Antigravity-creative-mods",
       "repoUrl": "https://github.com/C-like-900/Antigravity-creative-mods",
       "path": "mods/tokens",
-      "releaseTag": "tokens-v2.1.0",
-      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/tokens-v2.1.0",
-      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/commits/tokens-v2.1.0",
-      "publishedAt": "2026-12-29T17:21:36Z",
-      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/tokens-v2.1.0/tokens-2.1.0.zip",
-      "sha256": "f55fd1f4595ed6054aaa3047f8859c6a61e113b204b9b41aaf7407a6aa93e0b8",
+      "releaseTag": "tokens-v2.1.1",
+      "releaseUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/tag/tokens-v2.1.1",
+      "releaseNotes": "**Full Changelog**: https://github.com/C-like-900/Antigravity-creative-mods/compare/emoji-chat-v1.2.0...tokens-v2.1.1",
+      "publishedAt": "2026-12-30T13:42:06Z",
+      "downloadUrl": "https://github.com/C-like-900/Antigravity-creative-mods/releases/download/tokens-v2.1.1/tokens-2.1.1.zip",
+      "sha256": "bb6b3290598a403dbdb84f1c473c0322768c29436216eeee8e6145f2ae669c6d",
       "iconUrl": "icons/tokens.svg",
       "iconDataUrl": "",
       "iconFit": "cover",
@@ -165,7 +195,16 @@
           "type": "integrates",
           "reason": "Автоматически подстраивает тепловую карту активности под фирменную огненную палитру Pixel Ember."
         }
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "description": "Interactive token usage analytics by hour, day, week, and month: Input / Cache / Output, model, project, and account filters, activity heatmap, and Markdown report export (0 context tokens).",
+          "relations": {
+            "accounts": "Uses profiles, plans, and the active account from Accounts to filter token usage per account and combined.",
+            "pixel-ember": "Automatically adapts the activity heatmap to the Pixel Ember fire palette."
+          }
+        }
+      }
     }
   ],
   "revokedMods": []
